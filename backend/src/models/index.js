@@ -10,3 +10,4 @@ export { Comment } from './Comment.js';
 export { ActivityLog } from './ActivityLog.js';
 export { Notification } from './Notification.js';
 export { ProcessedMutation } from './ProcessedMutation.js';
+export { PasswordResetOtp } from './PasswordResetOtp.js';

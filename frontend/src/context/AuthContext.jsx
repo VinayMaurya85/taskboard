@@ -75,6 +75,27 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const requestPasswordReset = async (email) => {
+    return apiFetch('/api/auth/forgot-password', {
+      method: 'POST',
+      body: { email },
+    });
+  };
+
+  const verifyPasswordResetOtp = async (email, otp) => {
+    return apiFetch('/api/auth/verify-otp', {
+      method: 'POST',
+      body: { email, otp },
+    });
+  };
+
+  const resetPassword = async (email, resetToken, newPassword) => {
+    return apiFetch('/api/auth/reset-password', {
+      method: 'POST',
+      body: { email, resetToken, newPassword },
+    });
+  };
+
   return (
     <AuthContext.Provider
       value={{
@@ -87,6 +108,9 @@ export function AuthProvider({ children }) {
         login,
         signup,
         logout,
+        requestPasswordReset,
+        verifyPasswordResetOtp,
+        resetPassword,
       }}
     >
       {children}

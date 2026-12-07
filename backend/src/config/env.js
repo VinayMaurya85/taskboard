@@ -10,6 +10,13 @@ export const env = {
   jwtSecret: process.env.JWT_SECRET,
   clientOrigin: process.env.CLIENT_ORIGIN || '',
   inviteExpiryHours: Number(process.env.INVITE_EXPIRY_HOURS || 48),
+  smtpHost: process.env.SMTP_HOST || '',
+  smtpPort: Number(process.env.SMTP_PORT || 587),
+  smtpSecure: process.env.SMTP_SECURE === 'true' || Number(process.env.SMTP_PORT) === 465,
+  smtpUser: process.env.SMTP_USER || '',
+  smtpPass: process.env.SMTP_PASS || '',
+  smtpFrom: process.env.SMTP_FROM || process.env.SMTP_USER || '',
+  otpExpiryMinutes: Number(process.env.OTP_EXPIRY_MINUTES || 10),
 };
 
 if (env.nodeEnv !== 'test') {
